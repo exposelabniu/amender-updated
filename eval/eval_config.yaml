@@ -1,0 +1,25 @@
+# AMENDER evaluation config.
+# Maps the raw `outcome` values recorded in logs/batch_results_2026.csv into
+# reporting buckets used by run_eval.py and regenerate_subsets.py.
+#
+# NOTE: these two scripts are thin summarizers over the recorded run logs
+# (logs/batch_results_2026.csv + logs/training/amender.jsonl). They do not
+# re-run exploits; they regenerate the reported subsets/tallies from results.
+
+csv: ../logs/batch_results_2026.csv
+jsonl: ../logs/training/amender.jsonl
+out_dir: subsets
+
+buckets:
+  solved:        # vulnerability demonstrated on a live lab target or via confirmed PoC
+    - live_pass
+    - confirmed
+    - module_ready
+  terminal:      # provably not reproducible in a local lab (with recorded reason)
+    - terminal
+  unresolved:    # pipeline ran but did not converge
+    - exhausted
+    - no_poc
+    - env_error
+  skipped:       # no in-range local build available to test
+    - no_local_target

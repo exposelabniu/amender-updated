@@ -1,0 +1,9 @@
+# CVE harvest / analysis (harvest/openemr_cve_harvest.py)
+pandas
+matplotlib
+# PoC + pipeline helpers (skill/helper/, pocs/)
+requests
+PyJWT
+cryptography
+# headless XSS confirmation (skill/helper/browser_confirm.py)
+playwright

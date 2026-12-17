@@ -1,0 +1,23 @@
+# caches / bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# virtualenvs
+.venv/
+venv/
+.amender-bvenv/
+
+# run artifacts / scratch
+runs/
+*.tmp
+*.rej
+*.orig
+eval/subsets/
+
+# secrets (never commit)
+.env
+*.key
+*.pem
+sites/*/sqlconf.php
+logs/oauth_*.json
